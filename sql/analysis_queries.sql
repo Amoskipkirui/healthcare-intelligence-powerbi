@@ -1,6 +1,6 @@
 
 /*
-=========================================================
+
 HEALTHCARE INTELLIGENCE - SQL ANALYSIS
 Database: Microsoft SQL Server (T-SQL)
 
@@ -16,7 +16,7 @@ dbo.Procedures
 Note:
 These are supplementary SQL examples.
 The original project preparation used Python and Power BI.
-=========================================================
+
 */
 
 
