@@ -1,30 +1,58 @@
 # Healthcare Intelligence | End-to-End Data Analytics
 
-**Transforming synthetic healthcare data into meaningful business intelligence using Python, Power BI, DAX and SQL.**
+**Transforming synthetic healthcare data into meaningful business intelligence using Python, Pandas, Power BI, DAX and SQL.**
 
-## Project Overview
+## 1. Project Overview
 
 Healthcare Intelligence is an end-to-end Data Analytics project focused on transforming raw healthcare datasets into structured, validated and interactive analytical reports.
 
-The project demonstrates a complete analytics workflow, from understanding and profiling raw data to data preparation, validation, relational modelling, KPI development and interactive Power BI dashboard creation.
+The project demonstrates a complete analytics workflow, from data understanding and profiling to data preparation, quality validation, relational modelling, KPI development and interactive Power BI dashboard creation.
 
-The objective is to demonstrate how a Data Analyst can turn multiple related datasets into reliable information for understanding patient demographics and healthcare operations.
+The objective is to demonstrate how a Data Analyst can transform multiple related datasets into meaningful insights for understanding patient demographics, healthcare encounters, condition records and procedure activity.
 
-## Dashboard Overview
+## 2. Dashboard Overview
 
 The Power BI solution contains five interactive analytical pages:
 
 | Dashboard Page | Analytical Focus |
 |---|---|
 | Executive Overview | High-level patient, encounter, condition and procedure KPIs |
-| Patient Intelligence | Demographics, age groups, gender, race, ethnicity and geographical distribution |
+| Patient Intelligence | Patient demographics, age groups, gender, race, ethnicity and geographical distribution |
 | Encounter Analytics | Encounter volumes, trends, classes, descriptions and recorded durations |
-| Condition Analytics | Condition records, trends, descriptions, encounter classes and recorded duration |
+| Condition Analytics | Condition records, trends, descriptions, encounter classes and recorded durations |
 | Procedure Analytics | Procedure volumes, descriptions, encounter classes, base costs and reason availability |
 
-**Interactive Power BI Report:** To be added after publication.
+### Download the Power BI Dashboard
 
-## Dataset Overview
+**[Download Healthcare Intelligence Power BI Dashboard (.pbix)](dashboard/Healthcare_Intelligence.pbix)**
+
+Download the Power BI file and open it using Microsoft Power BI Desktop to explore the report and its interactive features.
+
+### Dashboard Screenshots
+
+#### 1. Executive Overview
+
+![Healthcare Intelligence - Executive Overview](dashboard/screenshots/executive_overview.png)
+
+#### 2. Patient Intelligence
+
+![Healthcare Intelligence - Patient Intelligence](dashboard/screenshots/patient_intelligence.png)
+
+#### 3. Encounter Analytics
+
+![Healthcare Intelligence - Encounter Analytics](dashboard/screenshots/encounter_analytics.png)
+
+#### 4. Condition Analytics
+
+![Healthcare Intelligence - Condition Analytics](dashboard/screenshots/condition_analytics.png)
+
+#### 5. Procedure Analytics
+
+![Healthcare Intelligence - Procedure Analytics](dashboard/screenshots/procedure_analytics.png)
+
+**Note:** This project uses synthetic healthcare data. The dashboard findings are illustrative and should not be interpreted as actual hospital statistics.
+
+## 3. Dataset Overview
 
 The project uses four interconnected CSV datasets generated from synthetic healthcare records.
 
@@ -36,9 +64,9 @@ The project uses four interconnected CSV datasets generated from synthetic healt
 | Procedures | 34,981 | Recorded procedure entries |
 | **Total** | **97,874** | **Four related datasets** |
 
-The datasets are linked through patient and encounter identifiers to support integrated analysis.
+The datasets are connected through patient and encounter identifiers to support integrated analysis.
 
-## Technology Stack
+## 4. Technology Stack
 
 | Technology | Application |
 |---|---|
@@ -46,34 +74,38 @@ The datasets are linked through patient and encounter identifiers to support int
 | Pandas | Data manipulation and preparation |
 | NumPy | Numerical operations and data handling |
 | Power BI Desktop | Data modelling and interactive dashboards |
-| Power Query | Data transformation and type management |
+| Power Query | Data transformation and data type management |
 | DAX | KPI development and analytical calculations |
 | SQL Server (T-SQL) | Supplementary analytical query examples |
 | Git and GitHub | Version control and project documentation |
 
-## Project Methodology
+## 5. Project Methodology
 
 The project follows a structured end-to-end Data Analytics workflow.
 
-### 1. Data Understanding
+### 5.1 Data Understanding
+
 - Inspected dataset structures, dimensions and column definitions.
-- Identified data grain, identifiers and relationships.
+- Identified dataset grain, identifiers and relationships.
 - Examined the meaning and role of important attributes.
 
-### 2. Data Profiling
-- Analysed missing values and distinct values.
+### 5.2 Data Profiling
+
+- Analysed missing and distinct values.
 - Examined data types, duplicates and distributions.
 - Reviewed numerical summaries and date ranges.
 - Identified potential data quality issues.
 
-### 3. Data Quality Validation
+### 5.3 Data Quality Validation
+
 - Tested identifier uniqueness.
 - Checked duplicate records.
 - Validated primary and foreign key relationships.
 - Checked date validity and chronological order.
 - Investigated numerical consistency and missing-value patterns.
 
-### 4. Data Cleaning and Preparation
+### 5.4 Data Cleaning and Preparation
+
 - Converted date fields into appropriate datetime formats.
 - Standardised identifiers and code fields as text.
 - Restored leading zeros in ZIP codes.
@@ -81,53 +113,62 @@ The project follows a structured end-to-end Data Analytics workflow.
 - Applied dataset-specific cleaning rules.
 - Revalidated prepared datasets.
 
-### 5. Data Modelling
+### 5.5 Data Modelling
+
 - Established relationships between Patients, Encounters, Conditions and Procedures.
 - Created dedicated date dimensions.
 - Developed a relational Power BI semantic model.
 - Configured filtering and reporting relationships.
 
-### 6. DAX and KPI Development
-Created reusable measures to analyse:
+### 5.6 DAX and KPI Development
+
+Created analytical measures to examine:
+
 - Patient volumes and demographics.
 - Encounter volumes and average encounters per patient.
 - Condition record volumes and distinct condition codes.
 - Procedure record volumes and base costs.
 - Recorded encounter and condition durations.
 
-### 7. Dashboard Development
+### 5.7 Dashboard Development
+
 Developed five interactive Power BI pages using:
+
 - KPI cards.
 - Line charts.
 - Clustered bar charts.
 - Donut charts.
 - Geographic mapping.
 - Dropdown slicers.
-- Cross-filtering and page navigation.
+- Cross-filtering.
+- Page navigation.
 
-### 8. Quality Assurance
+### 5.8 Quality Assurance
+
 - Reconciled key analytical measures.
 - Tested data relationships and calculations.
 - Verified slicer interactions and page navigation.
 - Tested the reusable Python preparation pipeline.
 - Developed automated unit tests.
 
-## Python Data Preparation Library
+## 6. Python Data Preparation Library
 
-A reusable Python library was developed as part of the project.
+A reusable Python analytics library was developed as part of this project to support repeatable data preparation and validation workflows.
 
-It contains:
+The library contains:
 
-- `profiling.py` — reusable dataset profiling functions.
-- `validation.py` — data quality validation functions.
-- `pipeline.py` — reusable CSV preparation pipeline.
-- `run_pipeline.py` — orchestrates the four healthcare dataset pipelines.
-- `cleaners/` — dataset-specific cleaning modules.
-- `tests/` — automated unit tests.
+| File | Purpose |
+|---|---|
+| `profiling.py` | Reusable dataset profiling functions |
+| `validation.py` | Data quality validation functions |
+| `pipeline.py` | Reusable CSV preparation pipeline |
+| `run_pipeline.py` | Orchestrates the four healthcare dataset pipelines |
+| `cleaners/` | Dataset-specific cleaning modules |
+| `tests/` | Automated unit tests |
 
 ### Pipeline Verification Results
 
-The complete pipeline was executed against the four healthcare datasets.
+The complete Python pipeline was executed against all four healthcare datasets.
 
 | Dataset | Raw Rows | Cleaned Rows | Configured Checks Passed |
 |---|---:|---:|---:|
@@ -137,9 +178,11 @@ The complete pipeline was executed against the four healthcare datasets.
 | Procedures | 34,981 | 34,981 | 4 |
 | **Total** | **97,874** | **97,874** | **23** |
 
-All configured validation checks passed during the recorded pipeline run.
+All 23 configured validation checks passed during the recorded pipeline run.
 
-Five cross-dataset relationship checks also passed, with no unmatched references.
+Five cross-dataset relationship checks also passed, with no unmatched patient or encounter references.
+
+All four datasets retained their original record counts after preparation.
 
 ### Automated Testing
 
@@ -149,12 +192,12 @@ The Python library includes automated unit tests covering:
 - Key uniqueness and duplicate detection.
 - Date validity and chronology.
 - Relationship validation.
-- All four dataset cleaners.
+- Dataset-specific cleaning functions.
 - Pipeline execution and failure handling.
 
 **Recorded test result: 12 out of 12 tests passed.**
 
-## SQL Analysis
+## 7. SQL Analysis
 
 The `sql/` directory contains supplementary SQL Server (T-SQL) examples demonstrating:
 
@@ -167,15 +210,25 @@ The `sql/` directory contains supplementary SQL Server (T-SQL) examples demonstr
 - Data quality checks.
 - Procedure and encounter analysis.
 
-**Note:** SQL queries are supplementary examples. The original data preparation and dashboard workflow was completed using Python and Power BI; the SQL examples are not presented as queries executed in the original project.
+**Note:** SQL queries are supplementary examples. The original data preparation and dashboard workflow was completed using Python and Power BI. The SQL examples are not presented as queries executed in the original project.
 
-## Repository Structure
+## 8. Repository Structure
 
 ```text
 healthcare-intelligence-powerbi/
 │
 ├── README.md
 ├── requirements.txt
+├── .gitignore
+│
+├── dashboard/
+│   ├── Healthcare_Intelligence.pbix
+│   └── screenshots/
+│       ├── executive_overview.png
+│       ├── patient_intelligence.png
+│       ├── encounter_analytics.png
+│       ├── condition_analytics.png
+│       └── procedure_analytics.png
 │
 ├── python/
 │   ├── README.md
@@ -195,28 +248,23 @@ healthcare-intelligence-powerbi/
 │   ├── README.md
 │   └── analysis_queries.sql
 │
-├── tests/
-│   └── test_analytics_library.py
-│
-├── dashboard/
-│   ├── Healthcare_Intelligence.pbix
-│   └── screenshots/
-│
-├── documentation/
-│
-└── .gitignore
+└── tests/
+    └── test_analytics_library.py
 ```
 
-## Important Data Considerations
+Raw and prepared datasets, generated profiling reports and virtual environment files are excluded from version control through `.gitignore`.
+
+## 9. Important Data Considerations
 
 - The datasets contain synthetic healthcare records, not actual patient information.
 - Dataset counts describe the supplied sample and should not be interpreted as real-world healthcare statistics.
-- Missing values were preserved when their meaning could not be established.
-- The 2020 reporting period is partial.
+- Missing values were preserved where their meaning could not be established.
+- The 2020 reporting period is partial, with the latest records extending to 28 April 2020.
 - Recorded condition start and stop dates are not necessarily equivalent to the actual clinical duration of an illness.
 - Procedure base costs are presented without assuming a currency.
+- Some procedure codes are associated with multiple descriptions; code-to-description relationships were not forced.
 
-## Project Outcomes
+## 10. Project Outcomes
 
 This project demonstrates practical capabilities in:
 
@@ -230,22 +278,28 @@ This project demonstrates practical capabilities in:
 - Automated testing.
 - Technical documentation and version control.
 
-## Future Improvements
+The project also demonstrates the importance of building repeatable analytical workflows, validating data relationships and communicating findings through business intelligence dashboards.
+
+## 11. Future Improvements
 
 Potential extensions include:
-- Connecting to a relational database.
+
+- Connecting the analytical workflow to a relational database.
 - Scheduling automated data preparation and report refreshes.
 - Expanding statistical analysis.
 - Adding more advanced time-intelligence measures.
 - Integrating additional operational datasets.
+- Developing an executive insights and recommendations page.
 
-## Author
+## 12. Author
 
 **Amos Kipkirui**
 
 Data Analytics | Business Intelligence | Python | SQL | Power BI
 
-GitHub: [Amoskipkirui](https://github.com/Amoskipkirui)
+**GitHub:** [Amoskipkirui](https://github.com/Amoskipkirui)
+
+**Project Repository:** [Healthcare Intelligence – End-to-End Data Analytics](https://github.com/Amoskipkirui/healthcare-intelligence-powerbi)
 
 ---
 
